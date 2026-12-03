@@ -19,39 +19,7 @@ mengikuti pola Modul Praktikum Pemrograman Mobile II.
 4. **Peta** — peta lingkungan sekitar (OpenStreetMap) untuk membantu melihat
    lokasi di sekitar area kampus/kos.
 
-## Laporan praktikum
 
-Laporan lengkap (10 bagian, tangkapan layar, potongan kode, dan tabel pengujian)
-tersedia di:
-
-- `laporan/laporan_pilahin.md` — sumber Markdown
-- `laporan/laporan_pilahin.html` — versi cetak
-- `laporan/laporan_pilahin.pdf` — versi PDF siap kumpul
-
-Isi bagian `[Nama Mahasiswa]`, `[NIM]`, `[Kelas]`, dan `[Nama Dosen Pengampu]`
-pada sampul sebelum mengumpulkan.
-
-## Struktur berkas
-
-```
-lib/
-  main.dart                    tema Material 3 hijau + HomePage
-  config.dart                  API key, nama model, alamat dasar
-  models/
-    pesan.dart                 satu giliran percakapan
-    riwayat_audit.dart         entitas riwayat hasil cek sampah
-  services/
-    gemini_service.dart        REST, timeout, retry 429/503, terjemah error
-    riwayat_service.dart       penyimpanan lokal + notifikasi perubahan
-  pages/
-    home_page.dart             IndexedStack + NavigationBar 4 tab
-    audit_page.dart            fitur cek sampah (prompt tunggal)
-    chat_page.dart             fitur percakapan multi-giliran
-    riwayat_page.dart          daftar dan detail riwayat
-    peta_page.dart             peta lingkungan (OpenStreetMap)
-  widgets/
-    markdown_view.dart         gaya Markdown yang seragam
-```
 
 ## Konfigurasi (wajib sebelum dijalankan)
 

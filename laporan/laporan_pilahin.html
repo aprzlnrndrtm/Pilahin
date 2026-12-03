@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laporan Pilahin</title>
+<style>
+  :root {
+    --green: #2E7D32;
+    --dark: #1B5E20;
+    --light: #E8F5E9;
+    --ink: #1f2328;
+    --muted: #57606a;
+    --line: #d0d7de;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.55;
+    color: var(--ink);
+    background: #fff;
+  }
+  .cover {
+    min-height: 245mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    page-break-after: always;
+  }
+  .cover h1:first-of-type {
+    font-size: 16pt;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    margin: 0 0 3mm;
+    font-weight: 600;
+    border: 0;
+    padding: 0;
+  }
+  .cover h2 {
+    font-size: 15pt;
+    color: var(--dark);
+    border: 0;
+    margin: 0 0 8mm;
+    padding: 0;
+    page-break-before: avoid;
+  }
+  .cover h1:not(:first-of-type) {
+    font-size: 48pt;
+    letter-spacing: 6px;
+    color: var(--green);
+    border: 0;
+    margin: 4mm 0 2mm;
+    padding: 0;
+    line-height: 1;
+  }
+  .cover h3 {
+    font-size: 13pt;
+    color: var(--dark);
+    margin: 0 0 14mm;
+    font-weight: 500;
+  }
+  .cover table {
+    width: 118mm;
+    margin: 0 auto;
+    font-size: 10.5pt;
+    border: 0;
+  }
+  .cover table thead { display: none; }
+  .cover table td {
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 2.2mm 3mm;
+    text-align: left;
+  }
+  .cover table td:first-child {
+    width: 42mm;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .cover table tr:first-child td { border-top: 1px solid var(--line); }
+  .content { max-width: 100%; }
+  h1, h2, h3, h4 {
+    color: var(--dark);
+    line-height: 1.25;
+    page-break-after: avoid;
+  }
+  h1 {
+    font-size: 19pt;
+    margin: 0 0 5mm;
+    padding-bottom: 2.5mm;
+    border-bottom: 2px solid var(--green);
+  }
+  h2 {
+    font-size: 15pt;
+    margin: 0 0 4mm;
+    padding-bottom: 2mm;
+    border-bottom: 1px solid var(--line);
+    page-break-before: always;
+  }
+  .content > h2:first-of-type { page-break-before: avoid; }
+  h3 { font-size: 12.5pt; margin: 6mm 0 2mm; }
+  h4 { font-size: 11pt; margin: 5mm 0 1.5mm; }
+  p { margin: 0 0 2.6mm; text-align: justify; }
+  ul, ol { margin: 0 0 3mm 5mm; padding-left: 4mm; }
+  li { margin-bottom: 1.2mm; }
+  strong { color: #111; }
+  a { color: var(--green); text-decoration: none; }
+  code {
+    font-family: Consolas, "Cascadia Mono", monospace;
+    font-size: 9pt;
+    background: #f0f3f0;
+    padding: 0.4mm 1.2mm;
+    border-radius: 2px;
+  }
+  pre {
+    background: #f6f8fa;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 3mm 4mm;
+    margin: 3mm 0 4mm;
+    font-size: 8.2pt;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    word-break: break-word;
+    page-break-inside: avoid;
+  }
+  pre code { background: none; padding: 0; font-size: inherit; }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 3mm 0 5mm;
+    font-size: 8.6pt;
+    line-height: 1.4;
+  }
+  th, td {
+    border: 1px solid var(--line);
+    padding: 1.8mm 2.2mm;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: var(--light); color: var(--dark); font-weight: 700; }
+  tr { page-break-inside: avoid; }
+  blockquote {
+    margin: 3mm 0 4mm;
+    padding: 2.5mm 4mm;
+    background: var(--light);
+    border-left: 3px solid var(--green);
+    color: #334;
+  }
+  figure {
+    margin: 4mm 0 6mm;
+    text-align: center;
+    page-break-inside: avoid;
+  }
+  figure img {
+    max-height: 178mm;
+    max-width: 100%;
+    width: auto;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+  .figrow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4mm;
+    justify-content: center;
+    align-items: flex-start;
+    page-break-inside: avoid;
+    margin: 3mm 0 5mm;
+  }
+  .figrow figure {
+    flex: 0 1 47%;
+    margin: 0;
+  }
+  .figrow figure img {
+    max-height: 148mm;
+    max-width: 100%;
+  }
+  figcaption {
+    font-size: 8.5pt;
+    color: var(--muted);
+    margin-top: 2mm;
+    font-style: italic;
+  }
+  figure.diagram img { border: 0; box-shadow: none; }
+  figure.diagram svg { max-width: 100%; height: auto; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 6mm 0; }
+  .cover + .content { page-break-before: avoid; }
+  @page {
+    size: A4;
+    margin: 17mm 16mm 18mm 16mm;
+  }
+  @media print {
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<section class="cover" id="sampul">
+<h1 id="laporan-tugas-praktikum-pemrograman-mobile-ii">LAPORAN TUGAS PRAKTIKUM PEMROGRAMAN MOBILE II</h1>
+<h2 id="aplikasi-peduli-lingkungan-dengan-gemini-api">Aplikasi Peduli Lingkungan dengan Gemini API</h2>
+<br><h1 id="pilahin">PILAHIN</h1>
+<h3 id="asisten-cek-sampah-kemasan-dan-konsultasi-kompos-skala-kos">Asisten Cek Sampah Kemasan dan Konsultasi Kompos Skala Kos</h3>
+<br><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Nama</strong></td>
+<td>[Nama Mahasiswa]</td>
+</tr>
+<tr>
+<td><strong>NIM</strong></td>
+<td>[NIM]</td>
+</tr>
+<tr>
+<td><strong>Kelas</strong></td>
+<td>[Kelas]</td>
+</tr>
+<tr>
+<td><strong>Dosen Pengampu</strong></td>
+<td>[Nama Dosen Pengampu]</td>
+</tr>
+<tr>
+<td><strong>Mata Kuliah</strong></td>
+<td>Praktikum Pemrograman Mobile II</td>
+</tr>
+<tr>
+<td><strong>Program Studi</strong></td>
+<td>S1 Informatika</td>
+</tr>
+<tr>
+<td><strong>Fakultas</strong></td>
+<td>Fakultas Teknik dan Ilmu Komputer</td>
+</tr>
+<tr>
+<td><strong>Universitas</strong></td>
+<td>Universitas Teknokrat Indonesia</td>
+</tr>
+<tr>
+<td><strong>Tahun</strong></td>
+<td>2026</td>
+</tr>
+</tbody></table>
+<br>
+</section>
+<section class="content">
+<h2 id="daftar-isi">Daftar Isi</h2>
+<ol>
+<li><a href="#sampul">Sampul</a></li>
+<li><a href="#2-latar-belakang-masalah">Latar Belakang Masalah</a></li>
+<li><a href="#3-gambaran-aplikasi">Gambaran Aplikasi</a></li>
+<li><a href="#4-tampilan-dan-penjelasan-fitur">Tampilan dan Penjelasan Fitur</a></li>
+<li><a href="#5-potongan-kode-dan-penjelasan">Potongan Kode dan Penjelasan</a></li>
+<li><a href="#6-prompt-dan-konfigurasi">Prompt dan Konfigurasi</a></li>
+<li><a href="#7-pengujian">Pengujian</a></li>
+<li><a href="#8-keamanan-api-key">Keamanan API Key</a></li>
+<li><a href="#9-kesimpulan-dan-kendala">Kesimpulan dan Kendala</a></li>
+<li><a href="#10-lampiran">Lampiran</a></li>
+</ol>
+<div style="page-break-after: always;"></div><h2 id="2-latar-belakang-masalah">2. Latar Belakang Masalah</h2>
+<h3 id="21-masalah-lingkungan-yang-dipilih">2.1 Masalah lingkungan yang dipilih</h3>
+<p>Masalah yang diangkat adalah <strong>sampah kemasan dan sampah organik rumah tangga
+skala kos yang tidak terpilah</strong>. Dua jenis sampah ini saling berkaitan:</p>
+<ol>
+<li><strong>Sampah kemasan</strong> — gelas plastik es kopi, botol PET, kotak styrofoam,
+kardus mie instan, sachet, dan kantong plastik. Sebagian memiliki nilai jual
+jika bersih dan terpilah, tetapi sering langsung dibuang bercampur sisa
+makanan sehingga tidak diterima bank sampah atau pengepul.</li>
+<li><strong>Sampah organik</strong> — sisa nasi, kulit buah, ampas kopi, dan potongan sayur.
+Pada skala kos, sampah ini cepat berbau, mengundang lalat, dan menghasilkan
+air lindi jika dibiarkan di tempat sampah kamar.</li>
+</ol>
+<p>Data dan pengamatan lapangan menunjukkan bahwa pemilahan di tingkat kos masih
+rendah karena tiga hal: keterbatasan ruang, tidak adanya panduan praktis, dan
+anggapan bahwa sampah hanya urusan petugas kebersihan. Akibatnya sampah bernilai
+ekonomi ikut berakhir di TPA, sementara sampah organik menimbulkan bau di kamar
+dan lingkungan kos.</p>
+<h3 id="22-kondisi-nyata-di-sekitar">2.2 Kondisi nyata di sekitar</h3>
+<p>Berikut kondisi yang menjadi dasar perancangan aplikasi (hasil pengamatan
+sederhana di lingkungan kos mahasiswa):</p>
+<ul>
+<li>Penghuni kos biasanya mengumpulkan sampah di satu tempat sampah kamar tanpa
+pemisahan. Saat dibuang, sampah kemasan bercampur sisa makanan dan menjadi
+kotor sehingga sulit didaur ulang.</li>
+<li>Sebagian mahasiswa sudah mengetahui bahwa botol dan kardus bisa dijual,
+tetapi tidak tahu standar kebersihan yang diminta pengepul, misalnya botol
+harus dikosongkan dan dikeringkan.</li>
+<li>Sampah organik sering dibuang bersama plastik karena tidak ada lahan untuk
+membuat kompos. Padahal ember tumpuk atau keranjang Takakura dapat diletakkan
+di sudut kamar mandi atau balkon sempit.</li>
+<li>Informasi yang tersedia di internet bersifat umum, panjang, dan tidak selalu
+sesuai dengan kondisi kos di Indonesia.</li>
+</ul>
+<h3 id="23-pengguna-aplikasi">2.3 Pengguna aplikasi</h3>
+<p>Pengguna utama Pilahin adalah <strong>mahasiswa yang tinggal di kos atau kontrakan</strong>,
+terutama di kawasan Bandar Lampung. Pengguna sekunder adalah penghuni rumah
+tangga kecil yang ingin mulai memilah sampah dan membuat kompos skala terbatas.
+Karakteristik pengguna:</p>
+<ul>
+<li>Terbiasa menggunakan ponsel Android dan aplikasi percakapan.</li>
+<li>Membutuhkan jawaban singkat, konkret, dan berbahasa Indonesia.</li>
+<li>Memiliki ruang dan waktu terbatas.</li>
+<li>Tidak memiliki latar belakang teknis pengelolaan sampah.</li>
+</ul>
+<h3 id="24-solusi-yang-ditawarkan">2.4 Solusi yang ditawarkan</h3>
+<p>Pilahin menjawab kebutuhan tersebut melalui dua jalur bantuan:</p>
+<ol>
+<li><strong>Cek Sampah</strong> — pengguna menuliskan daftar kemasan hari itu, lalu Gemini
+menghasilkan klasifikasi nilai jual, langkah pembersihan, ide <em>upcycle</em>, dan
+rekomendasi wadah guna ulang dalam satu jawaban terstruktur.</li>
+<li><strong>Konsultasi</strong> — pengguna dapat bertanya lanjut tentang kompos, misalnya
+cara mencegah belatung atau mengatasi bau, dengan konteks percakapan yang
+diingat pada giliran berikutnya.</li>
+</ol>
+<p>Hasil cek sampah disimpan otomatis di perangkat sehingga dapat dibuka kembali
+tanpa memanggil API lagi. Dengan demikian, aplikasi tidak hanya memberi
+informasi, tetapi juga mendorong perubahan kebiasaan: memilah, membersihkan,
+dan memanfaatkan kembali sebelum membuang.</p>
+<div style="page-break-after: always;"></div><h2 id="3-gambaran-aplikasi">3. Gambaran Aplikasi</h2>
+<h3 id="31-identitas-aplikasi">3.1 Identitas aplikasi</h3>
+<table>
+<thead>
+<tr>
+<th>Atribut</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Nama aplikasi</td>
+<td><strong>Pilahin</strong></td>
+</tr>
+<tr>
+<td>Arti nama</td>
+<td>Bentuk ajakan dari kata “pilah”; mengajak pengguna memilah sampah</td>
+</tr>
+<tr>
+<td>Platform</td>
+<td>Android, iOS, web, dan desktop (Flutter)</td>
+</tr>
+<tr>
+<td>Tema</td>
+<td>Material 3, warna hijau (<code>#2E7D32</code>)</td>
+</tr>
+<tr>
+<td>Model AI</td>
+<td><code>gemini-3.5-flash-lite</code> (dapat diubah di <code>lib/config.dart</code>)</td>
+</tr>
+<tr>
+<td>Metode akses</td>
+<td>REST <code>POST /v1beta/models/{model}:generateContent</code></td>
+</tr>
+<tr>
+<td>Penyimpanan riwayat</td>
+<td><code>shared_preferences</code> (lokal di perangkat)</td>
+</tr>
+<tr>
+<td>Bahasa</td>
+<td>Indonesia</td>
+</tr>
+</tbody></table>
+<h3 id="32-tujuan-aplikasi">3.2 Tujuan aplikasi</h3>
+<ol>
+<li>Membantu pengguna memilah sampah kemasan berdasarkan nilai jual dan residu.</li>
+<li>Memberikan langkah pembersihan yang singkat agar sampah diterima pengepul.</li>
+<li>Menawarkan ide pemanfaatan ulang yang realistis untuk kebutuhan kos.</li>
+<li>Memberi panduan kompos praktis di ruang terbatas.</li>
+<li>Menyimpan hasil panduan agar mudah dibuka, disalin, dan dibagikan.</li>
+</ol>
+<h3 id="33-daftar-fitur">3.3 Daftar fitur</h3>
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Fitur</th>
+<th>Jenis</th>
+<th>Deskripsi</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><strong>Cek Sampah</strong></td>
+<td>Fitur utama</td>
+<td>Prompt tunggal (<code>temperature</code> 0.4) untuk menganalisis daftar kemasan dan sisa konsumsi. Hasil berupa Markdown, otomatis disimpan ke riwayat, dapat disalin dan dibagikan.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Konsultasi</strong></td>
+<td>Fitur utama</td>
+<td>Percakapan multi-giliran (<code>temperature</code> 0.7) tentang kompos skala kos. Seluruh riwayat dikirim ulang setiap giliran. Ada indikator mengetik, tombol <strong>Percakapan baru</strong>, dan salin jawaban.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Riwayat</strong></td>
+<td>Fitur pendukung</td>
+<td>Daftar hasil Cek Sampah yang tersimpan lokal. Dapat dibuka, disalin, dibagikan, dan dihapus.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Peta</strong></td>
+<td>Fitur tambahan</td>
+<td>Peta lingkungan sekitar berbasis OpenStreetMap untuk membantu pengguna melihat lokasi di sekitar kos/kampus. Tidak memanggil Gemini.</td>
+</tr>
+</tbody></table>
+<h3 id="34-pemanfaatan-gemini">3.4 Pemanfaatan Gemini</h3>
+<p>Gemini digunakan sebagai <strong>mesin penalaran bahasa alami</strong>, bukan sekadar
+pencarian kata kunci. Perannya:</p>
+<ul>
+<li><strong>Mengklasifikasi</strong> jenis kemasan ke kategori layak setor, kondisional, atau
+residu, dengan mempertimbangkan konteks Indonesia (bank sampah, pengepul).</li>
+<li><strong>Menyusun langkah pembersihan</strong> yang aman dan singkat.</li>
+<li><strong>Mengusulkan ide upcycle</strong> yang sesuai dengan keterbatasan ruang kos.</li>
+<li><strong>Menjawab pertanyaan lanjutan</strong> tentang kompos dengan mengingat konteks
+percakapan sebelumnya.</li>
+<li><strong>Menjaga format</strong> jawaban melalui <code>systemInstruction</code> agar selalu Markdown
+dengan subjudul dan daftar bernomor.</li>
+</ul>
+<p>Aplikasi <strong>tidak memakai SDK Gemini</strong>. Permintaan dikirim sebagai JSON melalui
+paket <code>http</code>, lalu respons dibaca dan ditampilkan sebagai Markdown. Pola ini
+sesuai dengan modul praktikum dan membuat alur request–response terlihat jelas.</p>
+<h3 id="35-arsitektur-sederhana">3.5 Arsitektur sederhana</h3>
+
+<figure class="diagram">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" role="img" aria-label="Arsitektur aplikasi Pilahin">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+  </defs>
+  <g font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">
+    <rect x="330" y="8" width="240" height="48" rx="12" fill="#1B5E20"/>
+    <text x="450" y="38" fill="#fff" font-size="17" font-weight="600">Pengguna</text>
+    <line x1="450" y1="56" x2="450" y2="92" stroke="#2E7D32" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="30" y="96" width="840" height="70" rx="12" fill="#E8F5E9" stroke="#2E7D32" stroke-width="1.5"/>
+    <text x="450" y="124" fill="#1B5E20" font-size="17" font-weight="700">Flutter UI</text>
+    <text x="450" y="148" fill="#33691E" font-size="14">Cek Sampah · Konsultasi · Riwayat · Peta</text>
+
+    <line x1="120" y1="166" x2="120" y2="202" stroke="#2E7D32" stroke-width="2" marker-end="url(#arrow)"/>
+    <line x1="340" y1="166" x2="340" y2="202" stroke="#2E7D32" stroke-width="2" marker-end="url(#arrow)"/>
+    <line x1="560" y1="166" x2="560" y2="202" stroke="#2E7D32" stroke-width="2" marker-end="url(#arrow)"/>
+    <line x1="780" y1="166" x2="780" y2="202" stroke="#2E7D32" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="30" y="206" width="180" height="64" rx="10" fill="#FFFFFF" stroke="#2E7D32" stroke-width="1.5"/>
+    <text x="120" y="234" fill="#1B5E20" font-size="14" font-weight="600">GeminiService</text>
+    <text x="120" y="254" fill="#555" font-size="12">REST + retry + timeout</text>
+
+    <rect x="250" y="206" width="180" height="64" rx="10" fill="#FFFFFF" stroke="#2E7D32" stroke-width="1.5"/>
+    <text x="340" y="234" fill="#1B5E20" font-size="14" font-weight="600">RiwayatService</text>
+    <text x="340" y="254" fill="#555" font-size="12">simpan / hapus / notifier</text>
+
+    <rect x="470" y="206" width="180" height="64" rx="10" fill="#FFFFFF" stroke="#2E7D32" stroke-width="1.5"/>
+    <text x="560" y="234" fill="#1B5E20" font-size="14" font-weight="600">MarkdownView</text>
+    <text x="560" y="254" fill="#555" font-size="12">render jawaban</text>
+
+    <rect x="690" y="206" width="180" height="64" rx="10" fill="#FFFFFF" stroke="#2E7D32" stroke-width="1.5"/>
+    <text x="780" y="234" fill="#1B5E20" font-size="14" font-weight="600">PetaPage</text>
+    <text x="780" y="254" fill="#555" font-size="12">peta lingkungan</text>
+
+    <line x1="120" y1="270" x2="120" y2="318" stroke="#2E7D32" stroke-width="2" marker-end="url(#arrow)"/>
+    <line x1="340" y1="270" x2="340" y2="318" stroke="#2E7D32" stroke-width="2" marker-end="url(#arrow)"/>
+    <line x1="560" y1="270" x2="560" y2="318" stroke="#2E7D32" stroke-width="2" marker-end="url(#arrow)"/>
+    <line x1="780" y1="270" x2="780" y2="318" stroke="#2E7D32" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="30" y="322" width="180" height="64" rx="10" fill="#F1F8E9" stroke="#7CB342" stroke-width="1.5"/>
+    <text x="120" y="350" fill="#33691E" font-size="14" font-weight="600">Gemini API</text>
+    <text x="120" y="370" fill="#555" font-size="12">generateContent</text>
+
+    <rect x="250" y="322" width="180" height="64" rx="10" fill="#F1F8E9" stroke="#7CB342" stroke-width="1.5"/>
+    <text x="340" y="350" fill="#33691E" font-size="14" font-weight="600">shared_preferences</text>
+    <text x="340" y="370" fill="#555" font-size="12">penyimpanan lokal</text>
+
+    <rect x="470" y="322" width="180" height="64" rx="10" fill="#F1F8E9" stroke="#7CB342" stroke-width="1.5"/>
+    <text x="560" y="350" fill="#33691E" font-size="14" font-weight="600">share_plus</text>
+    <text x="560" y="370" fill="#555" font-size="12">bagikan / clipboard</text>
+
+    <rect x="690" y="322" width="180" height="64" rx="10" fill="#F1F8E9" stroke="#7CB342" stroke-width="1.5"/>
+    <text x="780" y="350" fill="#33691E" font-size="14" font-weight="600">OpenStreetMap</text>
+    <text x="780" y="370" fill="#555" font-size="12">tile peta</text>
+
+    <text x="450" y="428" fill="#666" font-size="12">Alur utama: UI → GeminiService → Gemini API → MarkdownView</text>
+    <text x="450" y="448" fill="#666" font-size="12">Riwayat disimpan lokal dan diperbarui lewat ValueNotifier</text>
+  </g>
+</svg>
+<figcaption>Gambar 3.1 Arsitektur sederhana aplikasi Pilahin.</figcaption>
+</figure>
+<p>Alur satu permintaan:</p>
+<ol>
+<li>Pengguna mengetik daftar sampah atau pertanyaan.</li>
+<li>Halaman membentuk <code>List&lt;Pesan&gt;</code> dan memanggil <code>GeminiService.kirim</code>.</li>
+<li>Service menyusun JSON <code>contents</code>, <code>systemInstruction</code>, dan
+<code>generationConfig.temperature</code>.</li>
+<li>Service mengirim POST ke endpoint Gemini dengan header
+<code>x-goog-api-key</code> dan batas waktu 60 detik.</li>
+<li>Service membaca <code>candidates[0].content.parts[*].text</code>.</li>
+<li>Hasil ditampilkan dengan <code>flutter_markdown_plus</code>; hasil Cek Sampah
+disimpan ke <code>shared_preferences</code>.</li>
+</ol>
+<h3 id="36-teknologi-yang-digunakan">3.6 Teknologi yang digunakan</h3>
+<table>
+<thead>
+<tr>
+<th>Komponen</th>
+<th>Teknologi</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Framework</td>
+<td>Flutter 3.47.5 / Dart 3.13.4</td>
+</tr>
+<tr>
+<td>HTTP</td>
+<td><code>http</code> 1.6.0</td>
+</tr>
+<tr>
+<td>Markdown</td>
+<td><code>flutter_markdown_plus</code> 1.0.12</td>
+</tr>
+<tr>
+<td>Penyimpanan lokal</td>
+<td><code>shared_preferences</code> 2.5.6</td>
+</tr>
+<tr>
+<td>Berbagi</td>
+<td><code>share_plus</code> 13.3.1</td>
+</tr>
+<tr>
+<td>Peta</td>
+<td><code>flutter_map</code> 8.4.0, <code>latlong2</code> 0.10.1</td>
+</tr>
+<tr>
+<td>AI</td>
+<td>Gemini API REST <code>generateContent</code></td>
+</tr>
+</tbody></table>
+<div style="page-break-after: always;"></div><h2 id="4-tampilan-dan-penjelasan-fitur">4. Tampilan dan Penjelasan Fitur</h2>
+<blockquote>
+<p>Semua tangkapan layar diambil dari aplikasi Pilahin yang dijalankan sendiri
+(build web, viewport 390 × 844 piksel). Data contoh diisi manual, bukan
+gambar mockup.</p>
+</blockquote>
+<h3 id="41-fitur-cek-sampah">4.1 Fitur Cek Sampah</h3>
+<h4 id="a-kondisi-awal">a. Kondisi awal</h4>
+<figure><img src="img/01-cek-sampah-awal.png" alt="Kondisi awal Cek Sampah"><figcaption>Kondisi awal Cek Sampah</figcaption></figure>
+<p>Halaman Cek Sampah menampilkan judul, penjelasan singkat, kolom daftar kemasan,
+tombol <strong>CEK SEKARANG</strong>, dan kartu peringatan privasi. Belum ada hasil karena
+pengguna belum mengirim apa pun.</p>
+<h4 id="b-proses">b. Proses</h4>
+<figure><img src="img/06-cek-sampah-proses.png" alt="Proses menganalisis"><figcaption>Proses menganalisis</figcaption></figure>
+<p>Setelah tombol ditekan, kolom input dinonaktifkan, tombol berubah menjadi
+<strong>MENGANALISIS…</strong> dengan indikator putar, dan hasil lama dibersihkan. Aplikasi
+menunggu respons Gemini maksimal 60 detik.</p>
+<h4 id="c-hasil">c. Hasil</h4>
+<div class="figrow"><figure><img src="img/07-cek-sampah-hasil.png" alt="Hasil cek sampah"><figcaption>Hasil cek sampah</figcaption></figure>
+<figure><img src="img/08-cek-sampah-hasil-scroll.png" alt="Hasil cek sampah bagian klasifikasi"><figcaption>Hasil cek sampah bagian klasifikasi</figcaption></figure></div>
+
+<figure><img src="img/09-cek-sampah-hasil-bawah.png" alt="Hasil cek sampah bagian pembersihan"><figcaption>Hasil cek sampah bagian pembersihan</figcaption></figure>
+<p>Hasil ditampilkan sebagai Markdown: paragraf pembuka, subjudul, daftar
+bernomor, dan penekanan tebal. Di bagian atas kartu terdapat tombol salin dan
+bagikan. Snackbar mengonfirmasi bahwa hasil tersimpan otomatis ke tab Riwayat.</p>
+<h4 id="d-error">d. Error</h4>
+<div class="figrow"><figure><img src="img/02-cek-sampah-galat-kosong.png" alt="Validasi input kosong"><figcaption>Validasi input kosong</figcaption></figure>
+<figure><img src="img/05-cek-sampah-galat-internet.png" alt="Error tanpa koneksi internet"><figcaption>Error tanpa koneksi internet</figcaption></figure></div>
+
+<p>Input kosong dan gangguan koneksi ditampilkan sebagai kartu merah yang mudah
+dibaca, bukan dialog yang menghentikan pengguna.</p>
+<figure><img src="img/22-cek-sampah-galat-429.png" alt="Error kuota 429 setelah retry"><figcaption>Error kuota 429 setelah retry</figcaption></figure>
+<p>Kesalahan kuota (HTTP 429) juga memakai kartu yang sama. Aplikasi mencoba ulang
+tiga kali terlebih dahulu; pesan akhir muncul setelah percobaan terakhir gagal
+dan teks input tetap tersimpan sehingga pengguna dapat mencoba lagi nanti.</p>
+<h4 id="cara-kerja-fitur">Cara kerja fitur</h4>
+<p>Halaman <code>AuditPage</code> memvalidasi input terlebih dahulu. Jika kosong, halaman
+langsung menampilkan pesan “Tuliskan daftar kemasan atau sisa makanan terlebih
+dahulu.” Jika terisi, halaman menyusun satu pesan pengguna berisi daftar sampah,
+lalu memanggil <code>GeminiService.kirim</code> dengan <code>systemInstruction</code> empat bagian dan
+<code>temperature</code> 0.4. Nilai temperature rendah dipilih agar klasifikasi dan urutan
+langkah konsisten, tidak berubah-ubah setiap kali dicoba.</p>
+<p>Setelah respons diterima, teks disimpan di state <code>_hasil</code> dan dirender dengan
+<code>MarkdownView</code>. Halaman kemudian memanggil <code>RiwayatService.tambah</code> untuk
+menyimpan <code>RiwayatAudit</code> baru. Jika penyimpanan gagal, hasil tetap ditampilkan
+dan pengguna diberi tahu melalui snackbar. Tombol salin memakai
+<code>Clipboard.setData</code>, sedangkan tombol bagikan memakai <code>SharePlus.instance.share</code>.</p>
+<div style="page-break-after: always;"></div><h3 id="42-fitur-konsultasi">4.2 Fitur Konsultasi</h3>
+<h4 id="a-kondisi-awal">a. Kondisi awal</h4>
+<figure><img src="img/10-konsultasi-awal.png" alt="Kondisi awal Konsultasi"><figcaption>Kondisi awal Konsultasi</figcaption></figure>
+<p>Halaman Konsultasi menampilkan sapaan, tiga contoh pertanyaan berbentuk chip,
+dan kolom pesan di bagian bawah. Tombol <strong>Percakapan baru</strong> masih nonaktif
+karena belum ada percakapan.</p>
+<h4 id="b-proses">b. Proses</h4>
+<div class="figrow"><figure><img src="img/11-konsultasi-terisi.png" alt="Pertanyaan terisi"><figcaption>Pertanyaan terisi</figcaption></figure>
+<figure><img src="img/12-konsultasi-proses.png" alt="Indikator Pilahin sedang mengetik"><figcaption>Indikator Pilahin sedang mengetik</figcaption></figure></div>
+
+<p>Saat pengguna mengirim pesan, gelembung pengguna langsung muncul, kolom input
+dikosongkan, dan indikator “Pilahin sedang mengetik…” ditampilkan di bawahnya.</p>
+<h4 id="c-hasil">c. Hasil</h4>
+<div class="figrow"><figure><img src="img/13-konsultasi-hasil.png" alt="Jawaban Konsultasi"><figcaption>Jawaban Konsultasi</figcaption></figure>
+<figure><img src="img/14-konsultasi-hasil-scroll.png" alt="Jawaban Konsultasi setelah digulir"><figcaption>Jawaban Konsultasi setelah digulir</figcaption></figure></div>
+
+<p>Jawaban model muncul sebagai gelembung di sisi kiri dengan Markdown dan tombol
+salin. Percakapan dapat dilanjutkan; setiap giliran baru mengirim ulang seluruh
+riwayat pesan.</p>
+<h4 id="d-error">d. Error</h4>
+<div class="figrow"><figure><img src="img/20-konsultasi-galat.png" alt="Error Konsultasi saat API key tidak valid"><figcaption>Error Konsultasi saat API key tidak valid</figcaption></figure>
+<figure><img src="img/20b-konsultasi-pulih.png" alt="Pemulihan setelah key diperbaiki"><figcaption>Pemulihan setelah key diperbaiki</figcaption></figure></div>
+
+<p>Jika permintaan gagal, pesan pengguna yang gagal dikeluarkan dari riwayat agar
+urutan <code>user</code>–<code>model</code> tetap valid. Teksnya dikembalikan ke kolom input supaya
+pengguna dapat mencoba lagi tanpa mengetik ulang. Pada pengujian, setelah key
+diperbaiki, pesan yang sama berhasil dikirim dan jawaban muncul seperti biasa.</p>
+<h4 id="cara-kerja-fitur">Cara kerja fitur</h4>
+<p><code>ChatPage</code> menyimpan seluruh percakapan dalam <code>List&lt;Pesan&gt;</code>. Setiap kali tombol
+kirim ditekan, halaman menambahkan pesan pengguna, menyalakan <code>_menunggu</code>, lalu
+memanggil service dengan daftar pesan tersebut. Karena REST bersifat
+<em>stateless</em>, seluruh riwayat harus dikirim ulang pada setiap permintaan. Pesan
+error lokal ditandai <code>galat: true</code> dan tidak ikut dikirim ke API.</p>
+<p><code>temperature</code> 0.7 dipakai agar jawaban terasa lebih alami dan bervariasi, tetapi
+tetap diarahkan oleh <code>systemInstruction</code> sebagai konsultan kompos skala kos.
+Tombol <strong>Percakapan baru</strong> menampilkan dialog konfirmasi, lalu mengosongkan
+daftar pesan dan kolom input tanpa menghapus riwayat Cek Sampah.</p>
+<div style="page-break-after: always;"></div><h3 id="43-fitur-riwayat">4.3 Fitur Riwayat</h3>
+<h4 id="a-kondisi-awal-kosong">a. Kondisi awal (kosong)</h4>
+<figure><img src="img/03-riwayat-kosong.png" alt="Riwayat kosong"><figcaption>Riwayat kosong</figcaption></figure>
+<p>Saat belum ada hasil, halaman menampilkan ikon, judul, dan penjelasan bahwa
+hasil dari tab Cek Sampah akan tersimpan otomatis.</p>
+<h4 id="b-daftar-riwayat">b. Daftar riwayat</h4>
+<figure><img src="img/15-riwayat-daftar.png" alt="Daftar riwayat"><figcaption>Daftar riwayat</figcaption></figure>
+<p>Setiap kartu menampilkan cuplikan input, waktu, ikon daur ulang, dan tombol
+hapus. Jumlah hasil ditampilkan di kanan atas.</p>
+<h4 id="c-detail-riwayat">c. Detail riwayat</h4>
+<div class="figrow"><figure><img src="img/16-riwayat-detail.png" alt="Detail riwayat"><figcaption>Detail riwayat</figcaption></figure>
+<figure><img src="img/17-riwayat-detail-scroll.png" alt="Detail riwayat setelah digulir"><figcaption>Detail riwayat setelah digulir</figcaption></figure></div>
+
+<p>Halaman detail menampilkan waktu, kemasan yang dicatat, dan panduan lengkap
+dalam Markdown. Tombol salin dan bagikan tersedia di AppBar.</p>
+<h4 id="d-hapus-riwayat">d. Hapus riwayat</h4>
+<figure><img src="img/21-riwayat-hapus-dialog.png" alt="Dialog konfirmasi hapus"><figcaption>Dialog konfirmasi hapus</figcaption></figure>
+<p>Penghapusan selalu meminta konfirmasi. Setelah dikonfirmasi, item dihapus dari
+<code>shared_preferences</code> dan daftar dimuat ulang melalui <code>ValueNotifier</code>.</p>
+<h4 id="cara-kerja-fitur">Cara kerja fitur</h4>
+<p><code>RiwayatService</code> adalah singleton yang menyimpan daftar <code>RiwayatAudit</code> sebagai
+<code>List&lt;String&gt;</code> JSON di <code>shared_preferences</code> dengan kunci
+<code>riwayat_audit_jejak_bungkus</code>. Daftar dibatasi maksimal 50 item terbaru. Setiap
+penambahan atau penghapusan menaikkan nilai <code>perubahan</code>, sehingga <code>RiwayatPage</code>
+yang mendengarkan notifier tersebut otomatis memuat ulang daftar tanpa perlu
+membuka ulang aplikasi.</p>
+<p>Saat memuat, setiap string di-<em>decode</em> secara defensif. Jika ada satu entri
+yang rusak, entri tersebut dilewati agar riwayat lain tetap dapat dibuka.
+Daftar diurutkan dari waktu terbaru. Fitur ini membuat panduan yang sudah
+pernah dibuat dapat dibaca kembali tanpa memanggil API dan tanpa menghabiskan
+kuota.</p>
+<div style="page-break-after: always;"></div><h3 id="44-fitur-peta-tambahan">4.4 Fitur Peta (tambahan)</h3>
+<figure><img src="img/19-peta.png" alt="Peta lingkungan"><figcaption>Peta lingkungan</figcaption></figure>
+<p>Tab Peta menampilkan peta OpenStreetMap yang berpusat di Bandar Lampung pada
+zoom 17. Fitur ini membantu pengguna melihat konteks lokasi di sekitar kos atau
+kampus. Peta tidak mengirim data ke Gemini dan tidak meminta izin lokasi;
+pengguna dapat menggeser dan memperbesar peta secara manual. Atribusi
+“OpenStreetMap contributors” ditampilkan di kiri bawah sesuai ketentuan
+OpenStreetMap.</p>
+<div style="page-break-after: always;"></div><h2 id="5-potongan-kode-dan-penjelasan">5. Potongan Kode dan Penjelasan</h2>
+<h3 id="51-konfigurasi-api-key-dan-model">5.1 Konfigurasi API key dan model</h3>
+<p>Berkas: <code>lib/config.dart</code></p>
+<pre><code class="language-dart">class GeminiConfig {
+  static const String apiKey = String.fromEnvironment(
+    &#39;GEMINI_API_KEY&#39;,
+    // Nilai asli disamarkan pada laporan ini.
+    defaultValue: &#39;AQ.Ab8R...&lt;DISAMARKAN&gt;&#39;,
+  );
+
+  static const String model = &#39;gemini-3.5-flash-lite&#39;;
+
+  static const String alamatDasar =
+      &#39;https://generativelanguage.googleapis.com/v1beta/models&#39;;
+
+  static const Duration batasWaktu = Duration(seconds: 60);
+
+  static bool get apiKeyBelumDiisi =&gt;
+      apiKey.trim().isEmpty || apiKey.startsWith(&#39;GANTI&#39;);
+
+  static bool get modelBelumDiisi =&gt;
+      model.trim().isEmpty || model.startsWith(&#39;GANTI&#39;);
+}
+</code></pre>
+<p>Penjelasan baris kunci:</p>
+<ul>
+<li><code>String.fromEnvironment</code> membaca nilai <code>--dart-define</code> bila ada. Jika tidak
+ada, <code>defaultValue</code> dipakai. Dengan pola ini pengguna dapat mengisi key
+langsung di kode seperti modul, atau memakai <code>--dart-define</code> saat demo.</li>
+<li><code>model</code> menentukan nama model pada URL. Nama model harus persis sama dengan
+yang tersedia di Google AI Studio.</li>
+<li><code>alamatDasar</code> adalah basis URL REST <code>v1beta</code>.</li>
+<li><code>batasWaktu</code> 60 detik mencegah aplikasi menunggu tanpa batas.</li>
+<li>Dua getter <code>...BelumDiisi</code> mendeteksi placeholder <code>GANTI-...</code> agar aplikasi
+memberi pesan konfigurasi yang jelas sebelum melakukan panggilan jaringan.</li>
+</ul>
+<h3 id="52-model-pesan-dan-serialisasi-json">5.2 Model pesan dan serialisasi JSON</h3>
+<p>Berkas: <code>lib/models/pesan.dart</code></p>
+<pre><code class="language-dart">class Pesan {
+  final String peran; // &#39;user&#39; atau &#39;model&#39;
+  final String teks;
+  final bool galat;   // true = error lokal, tidak dikirim ke API
+
+  const Pesan({required this.peran, required this.teks, this.galat = false});
+
+  bool get dariPengguna =&gt; peran == &#39;user&#39;;
+
+  Map&lt;String, dynamic&gt; toJson() =&gt; {
+    &#39;role&#39;: peran,
+    &#39;parts&#39;: [
+      {&#39;text&#39;: teks},
+    ],
+  };
+}
+</code></pre>
+<p>Penjelasan:</p>
+<ul>
+<li><code>peran</code> harus bernilai <code>user</code> atau <code>model</code>, sesuai format <code>contents</code> Gemini.</li>
+<li><code>galat</code> memisahkan pesan error lokal dari riwayat percakapan. Pesan error
+tetap terlihat di layar, tetapi tidak dikirim kembali ke API.</li>
+<li><code>toJson</code> menghasilkan satu elemen <code>contents</code>; daftar pesan diubah menjadi
+array <code>contents</code> oleh service.</li>
+</ul>
+<h3 id="53-membangun-dan-mengirim-permintaan">5.3 Membangun dan mengirim permintaan</h3>
+<p>Berkas: <code>lib/services/gemini_service.dart</code></p>
+<pre><code class="language-dart">final uri = Uri.parse(
+  &#39;${GeminiConfig.alamatDasar}/${GeminiConfig.model}:generateContent&#39;,
+);
+final body = &lt;String, dynamic&gt;{
+  &#39;contents&#39;: riwayat.map((p) =&gt; p.toJson()).toList(),
+  &#39;generationConfig&#39;: {&#39;temperature&#39;: suhu},
+};
+if (instruksi != null &amp;&amp; instruksi.isNotEmpty) {
+  body[&#39;systemInstruction&#39;] = {
+    &#39;parts&#39;: [
+      {&#39;text&#39;: instruksi},
+    ],
+  };
+}
+
+final isiPermintaan = jsonEncode(body);
+
+final http.Response res = await _klien
+    .post(
+      uri,
+      headers: {
+        &#39;Content-Type&#39;: &#39;application/json&#39;,
+        &#39;x-goog-api-key&#39;: GeminiConfig.apiKey,
+      },
+      body: isiPermintaan,
+    )
+    .timeout(GeminiConfig.batasWaktu);
+</code></pre>
+<p>Penjelasan baris kunci:</p>
+<ul>
+<li>URL dibentuk dari <code>alamatDasar</code>, nama model, dan akhiran
+<code>:generateContent</code>.</li>
+<li><code>contents</code> berisi seluruh riwayat percakapan. Untuk Cek Sampah isinya satu
+pesan; untuk Konsultasi isinya seluruh giliran.</li>
+<li><code>generationConfig.temperature</code> mengatur kreativitas jawaban.</li>
+<li><code>systemInstruction</code> memberi peran dan aturan format kepada model. Instruksi
+ini tidak dihitung sebagai pesan pengguna sehingga tidak terlihat di gelembung
+chat.</li>
+<li><code>jsonEncode</code> mengubah map menjadi string JSON.</li>
+<li><code>x-goog-api-key</code> mengirim key melalui header, bukan query string, agar tidak
+mudah terlihat di log URL.</li>
+<li><code>.timeout(...)</code> mengubah permintaan yang menggantung menjadi
+<code>TimeoutException</code> yang ditangani aplikasi.</li>
+</ul>
+<h3 id="54-membaca-respons-dan-menerjemahkan-error">5.4 Membaca respons dan menerjemahkan error</h3>
+<p>Berkas: <code>lib/services/gemini_service.dart</code></p>
+<pre><code class="language-dart">if (res.statusCode == 200) {
+  return _ambilTeks(data);
+}
+
+final pesan = _terjemah(
+  res.statusCode,
+  _pesanError(data) ?? res.reasonPhrase ?? &#39;&#39;,
+);
+
+final bisaDiulang = res.statusCode == 429 || res.statusCode == 503;
+if (bisaDiulang &amp;&amp; percobaanUlang &lt; _maksPercobaanUlang) {
+  await Future&lt;void&gt;.delayed(_jedaPercobaanUlang[percobaanUlang]);
+  percobaanUlang++;
+  continue;
+}
+
+throw GeminiException(pesan, kodeHttp: res.statusCode);
+</code></pre>
+<pre><code class="language-dart">String _ambilTeks(dynamic data) {
+  final kandidat = data[&#39;candidates&#39;];
+  final konten = kandidat[0][&#39;content&#39;];
+  final parts = konten[&#39;parts&#39;];
+  final teks = parts.map&lt;String&gt;((p) =&gt; (p[&#39;text&#39;] ?? &#39;&#39;).toString()).join();
+
+  if (teks.trim().isEmpty) {
+    final alasan = kandidat[0][&#39;finishReason&#39;] ?? &#39;tidak diketahui&#39;;
+    throw GeminiException(&#39;Jawaban kosong (finishReason: $alasan).&#39;);
+  }
+  return teks.trim();
+}
+</code></pre>
+<p>Penjelasan:</p>
+<ul>
+<li>Hanya status 200 yang dianggap sukses.</li>
+<li>Bagian teks jawaban berada di <code>candidates[0].content.parts</code>. Beberapa part
+digabung karena satu jawaban dapat dipecah menjadi beberapa potongan.</li>
+<li><code>utf8.decode(res.bodyBytes)</code> dipakai agar karakter non-ASCII terbaca benar.</li>
+<li>Status <strong>429</strong> (kuota) dan <strong>503</strong> (server sibuk) dicoba ulang maksimal tiga
+kali dengan jeda 2, 4, dan 8 detik. Status lain langsung dilempar sebagai
+<code>GeminiException</code>.</li>
+<li>Jika <code>candidates</code> kosong, aplikasi memeriksa <code>promptFeedback.blockReason</code>
+untuk membedakan penolakan filter keamanan dari jawaban kosong.</li>
+</ul>
+<h3 id="55-alur-cek-sampah">5.5 Alur Cek Sampah</h3>
+<p>Berkas: <code>lib/pages/audit_page.dart</code></p>
+<pre><code class="language-dart">Future&lt;void&gt; _proses() async {
+  final masukan = _input.text.trim();
+  if (masukan.isEmpty) {
+    setState(() =&gt; _galat =
+        &#39;Tuliskan daftar kemasan atau sisa makanan terlebih dahulu.&#39;);
+    return;
+  }
+
+  setState(() {
+    _memuat = true;
+    _hasil = null;
+    _galat = null;
+  });
+
+  String? hasilBaru;
+  try {
+    final jawab = await _service.kirim(
+      [
+        Pesan(
+          peran: &#39;user&#39;,
+          teks: &#39;Berikut sampah kemasan dan sisa konsumsi harian saya:\n&#39;
+              &#39;$masukan\n\n&#39;
+              &#39;Buat panduan pemilahan dan pemanfaatan sesuai instruksi.&#39;,
+        ),
+      ],
+      instruksi: _instruksi,
+      suhu: 0.4,
+    );
+    hasilBaru = jawab;
+    if (!mounted) return;
+    setState(() =&gt; _hasil = jawab);
+  } on GeminiException catch (e) {
+    if (!mounted) return;
+    setState(() =&gt; _galat = e.pesan);
+  } finally {
+    if (mounted) setState(() =&gt; _memuat = false);
+  }
+
+  if (hasilBaru != null) {
+    await _simpanRiwayat(masukan, hasilBaru);
+  }
+}
+</code></pre>
+<p>Penjelasan:</p>
+<ul>
+<li>Validasi dilakukan sebelum state loading diubah, sehingga input kosong tidak
+memicu request.</li>
+<li><code>_hasil = null</code> membersihkan hasil lama agar pengguna tidak mengira hasil
+lama adalah hasil baru.</li>
+<li><code>suhu: 0.4</code> menjaga jawaban tetap konsisten dan terstruktur.</li>
+<li><code>mounted</code> diperiksa sebelum <code>setState</code> untuk menghindari error bila pengguna
+berpindah halaman saat request berjalan.</li>
+<li><code>finally</code> selalu mematikan indikator loading, baik request berhasil maupun
+gagal.</li>
+<li>Riwayat hanya disimpan bila ada hasil baru.</li>
+</ul>
+<h3 id="56-alur-konsultasi-multi-giliran">5.6 Alur Konsultasi multi-giliran</h3>
+<p>Berkas: <code>lib/pages/chat_page.dart</code></p>
+<pre><code class="language-dart">_input.clear();
+setState(() {
+  _pesan.add(Pesan(peran: &#39;user&#39;, teks: teks));
+  _menunggu = true;
+});
+
+try {
+  final riwayat = _pesan.where((p) =&gt; !p.galat).toList();
+  final jawab = await _service.kirim(
+    riwayat,
+    instruksi: _instruksi,
+    suhu: 0.7,
+  );
+  setState(() =&gt; _pesan.add(Pesan(peran: &#39;model&#39;, teks: jawab)));
+} on GeminiException catch (e) {
+  setState(() {
+    if (_pesan.isNotEmpty &amp;&amp; _pesan.last.dariPengguna) {
+      _pesan.removeLast();
+    }
+    _pesan.add(Pesan(peran: &#39;model&#39;, teks: e.pesan, galat: true));
+  });
+  _input.text = teks; // kembalikan teks agar bisa dikirim ulang
+} finally {
+  setState(() =&gt; _menunggu = false);
+}
+</code></pre>
+<p>Penjelasan:</p>
+<ul>
+<li>Pesan pengguna dimasukkan ke daftar sebelum request agar langsung terlihat.</li>
+<li><code>where((p) =&gt; !p.galat)</code> memastikan pesan error lokal tidak ikut dikirim.</li>
+<li>Seluruh <code>riwayat</code> dikirim ulang setiap giliran karena REST tidak menyimpan
+sesi.</li>
+<li>Jika gagal, pesan pengguna terakhir dikeluarkan dari daftar agar urutan
+peran tetap valid, lalu pesan error ditambahkan sebagai gelembung model.</li>
+<li>Teks asli dikembalikan ke <code>_input</code> sehingga pengguna dapat mencoba lagi.</li>
+</ul>
+<h3 id="57-penyimpanan-riwayat">5.7 Penyimpanan riwayat</h3>
+<p>Berkas: <code>lib/services/riwayat_service.dart</code></p>
+<pre><code class="language-dart">static const String _kunci = &#39;riwayat_audit_jejak_bungkus&#39;;
+static const int _maksItem = 50;
+final ValueNotifier&lt;int&gt; perubahan = ValueNotifier&lt;int&gt;(0);
+
+Future&lt;void&gt; tambah(RiwayatAudit item) async {
+  final daftar = await muat();
+  daftar.removeWhere((e) =&gt; e.id == item.id);
+  daftar.insert(0, item);
+  final dibatasi = daftar.take(_maksItem).toList();
+
+  final prefs = await SharedPreferences.getInstance();
+  await prefs.setStringList(
+    _kunci,
+    dibatasi.map((e) =&gt; jsonEncode(e.toJson())).toList(),
+  );
+  perubahan.value++;
+}
+</code></pre>
+<p>Penjelasan:</p>
+<ul>
+<li>Data disimpan sebagai daftar string JSON, bukan objek kompleks, karena
+<code>shared_preferences</code> hanya mendukung tipe primitif dan daftar string.</li>
+<li>Item dengan id yang sama dihapus lebih dulu untuk mencegah duplikasi.</li>
+<li>Daftar dibatasi 50 item agar penyimpanan tidak terus membesar.</li>
+<li><code>perubahan.value++</code> memicu <code>RiwayatPage</code> memuat ulang daftar secara otomatis.</li>
+</ul>
+<div style="page-break-after: always;"></div><h2 id="6-prompt-dan-konfigurasi">6. Prompt dan Konfigurasi</h2>
+<h3 id="61-tabel-prompt-dan-instruksi-sistem">6.1 Tabel prompt dan instruksi sistem</h3>
+<table>
+<thead>
+<tr>
+<th>Fitur</th>
+<th>System instruction (ringkas)</th>
+<th>Prompt pengguna</th>
+<th>Temperature</th>
+<th>Model</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Cek Sampah</strong></td>
+<td>“Kamu adalah Pilahin, asisten pengelola sampah perkotaan dan bank sampah Indonesia untuk mahasiswa yang tinggal di kos. Jawab dalam bahasa Indonesia yang praktis dan ramah. Gunakan format Markdown… Wajib memuat empat bagian: (1) klasifikasi nilai jual… (2) langkah pembersihan… (3) ide upcycle… (4) rekomendasi wadah guna ulang… Sebut kisaran harga secara umum… Ingatkan bahaya pecahan kaca/limbah medis.”</td>
+<td><code>Berikut sampah kemasan dan sisa konsumsi harian saya: {input}. Buat panduan pemilahan dan pemanfaatan sesuai instruksi.</code></td>
+<td><strong>0.4</strong></td>
+<td><code>gemini-3.5-flash-lite</code></td>
+</tr>
+<tr>
+<td><strong>Konsultasi</strong></td>
+<td>“Kamu adalah Konsultan Kompos Skala Sempit untuk mahasiswa kos di Indonesia. Bantu pengolahan sampah organik harian… di ruang terbatas tanpa bau atau belatung. Gunakan metode ember tumpuk, Takakura, atau eco-enzyme. Jawab ringkas, beri contoh konkret, format Markdown.”</td>
+<td>Pertanyaan bebas pengguna, mis. “Bagaimana memulai kompos di kamar kos yang sempit?”</td>
+<td><strong>0.7</strong></td>
+<td><code>gemini-3.5-flash-lite</code></td>
+</tr>
+</tbody></table>
+<h3 id="62-alasan-pemilihan-temperature">6.2 Alasan pemilihan temperature</h3>
+<ul>
+<li><strong>0.4 untuk Cek Sampah.</strong> Tugasnya klasifikasi dan prosedur. Jawaban perlu
+konsisten, tidak melebar, dan mudah dibandingkan antarpercobaan. Temperature
+rendah menekan variasi yang tidak perlu.</li>
+<li><strong>0.7 untuk Konsultasi.</strong> Tugasnya berdialog dan memberi saran. Variasi
+kalimat membuat jawaban terasa lebih alami, tetapi tetap dibatasi instruksi
+sistem agar tidak keluar topik.</li>
+</ul>
+<h3 id="63-alasan-pemilihan-model">6.3 Alasan pemilihan model</h3>
+<p><code>gemini-3.5-flash-lite</code> dipilih karena:</p>
+<ol>
+<li>Merupakan model <strong>Flash</strong> yang cepat dan sesuai untuk aplikasi percakapan.</li>
+<li>Tersedia pada free tier untuk praktikum.</li>
+<li>Cukup untuk tugas teks: klasifikasi, ringkasan, dan panduan langkah.</li>
+<li>Biaya dan latensi lebih rendah dibanding model Pro.</li>
+<li>Nama model mudah diganti di <code>lib/config.dart</code> bila model tertentu tidak
+tersedia pada akun pengguna.</li>
+</ol>
+<h3 id="64-parameter-lain">6.4 Parameter lain</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Nilai</th>
+<th>Alasan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>batasWaktu</code></td>
+<td>60 detik</td>
+<td>Menoleransi jaringan lambat, tetapi tidak membiarkan UI menggantung selamanya.</td>
+</tr>
+<tr>
+<td>Retry</td>
+<td>3 kali</td>
+<td>Menangani 429/503 yang bersifat sementara.</td>
+</tr>
+<tr>
+<td>Jeda retry</td>
+<td>2, 4, 8 detik</td>
+<td>Backoff eksponensial sederhana.</td>
+</tr>
+<tr>
+<td><code>systemInstruction</code></td>
+<td>Terpisah dari <code>contents</code></td>
+<td>Tidak terlihat sebagai pesan pengguna dan tidak mengotori riwayat chat.</td>
+</tr>
+<tr>
+<td>Format keluaran</td>
+<td>Markdown</td>
+<td>Mudah dirender, disalin, dan dibagikan.</td>
+</tr>
+<tr>
+<td>Riwayat chat</td>
+<td>Seluruh giliran</td>
+<td>REST tidak menyimpan sesi; konteks harus dikirim ulang.</td>
+</tr>
+</tbody></table>
+<div style="page-break-after: always;"></div><h2 id="7-pengujian">7. Pengujian</h2>
+<h3 id="71-lingkungan-pengujian">7.1 Lingkungan pengujian</h3>
+<table>
+<thead>
+<tr>
+<th>Komponen</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Perangkat</td>
+<td>Laptop Windows, Chrome headless</td>
+</tr>
+<tr>
+<td>Ukuran layar</td>
+<td>390 × 844 piksel (rasio piksel 2×)</td>
+</tr>
+<tr>
+<td>Flutter</td>
+<td>3.47.5</td>
+</tr>
+<tr>
+<td>Dart</td>
+<td>3.13.4</td>
+</tr>
+<tr>
+<td>Build</td>
+<td>Web release</td>
+</tr>
+<tr>
+<td>Tanggal</td>
+<td>Desember 2026</td>
+</tr>
+</tbody></table>
+<h3 id="72-tabel-skenario-uji">7.2 Tabel skenario uji</h3>
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Skenario</th>
+<th>Input / Tindakan</th>
+<th>Hasil yang Diharapkan</th>
+<th>Hasil Aktual</th>
+<th>Bukti</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Input valid (Cek Sampah)</td>
+<td>“4 gelas plastik es kopi, 2 kotak styrofoam, 3 botol PET, dan kardus mie instan”</td>
+<td>Jawaban Markdown empat bagian, tersimpan ke riwayat</td>
+<td><strong>Berhasil</strong>; jawaban muncul, snackbar “tersimpan di tab Riwayat”</td>
+<td><code>07</code>, <code>08</code>, <code>09</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Input kosong</td>
+<td>Tekan <strong>CEK SEKARANG</strong> tanpa teks</td>
+<td>Pesan validasi, tidak ada request</td>
+<td><strong>Berhasil</strong>; kartu “Tuliskan daftar kemasan…”</td>
+<td><code>02</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>API key salah</td>
+<td>Key diubah menjadi tidak valid saat request</td>
+<td>Pesan “API key tidak valid…”</td>
+<td><strong>Berhasil</strong>; HTTP 400 ditangani</td>
+<td><code>20</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Tanpa internet</td>
+<td>Mode offline saat menekan tombol</td>
+<td>Pesan koneksi, bukan crash</td>
+<td><strong>Berhasil</strong>; “Tidak dapat terhubung ke server…”</td>
+<td><code>05</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Kuota / 429</td>
+<td>Simulasi respons 429</td>
+<td>Retry 3× (2, 4, 8 detik), lalu pesan 429</td>
+<td><strong>Berhasil</strong>; jeda berjalan, error akhir tampil</td>
+<td><code>22</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Server sibuk / 503</td>
+<td>Simulasi respons 503</td>
+<td>Retry 3×, lalu pesan 503</td>
+<td><strong>Berhasil</strong> (jalur kode sama dengan 429)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Timeout</td>
+<td>Jaringan dibuat menggantung &gt; 60 detik</td>
+<td>Pesan “Permintaan terlalu lama…”</td>
+<td><strong>Belum diuji langsung</strong>; jalur <code>on TimeoutException</code> sudah tersedia</td>
+<td>—</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Percakapan multi-giliran</td>
+<td>Kirim pertanyaan, lalu lanjutkan</td>
+<td>Konteks sebelumnya diingat</td>
+<td><strong>Berhasil</strong>; seluruh riwayat dikirim ulang</td>
+<td><code>13</code>, <code>14</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Error di Konsultasi</td>
+<td>Kirim dengan key tidak valid</td>
+<td>Error tampil, teks kembali ke input</td>
+<td><strong>Berhasil</strong>; setelah key diperbaiki, pesan dapat dikirim ulang</td>
+<td><code>20</code>, <code>20b</code></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Riwayat otomatis</td>
+<td>Setelah Cek Sampah berhasil</td>
+<td>Item muncul di tab Riwayat</td>
+<td><strong>Berhasil</strong>; kartu riwayat muncul</td>
+<td><code>15</code></td>
+</tr>
+<tr>
+<td>11</td>
+<td>Detail riwayat</td>
+<td>Ketuk kartu riwayat</td>
+<td>Panduan lengkap terbuka</td>
+<td><strong>Berhasil</strong></td>
+<td><code>16</code>, <code>17</code></td>
+</tr>
+<tr>
+<td>12</td>
+<td>Hapus riwayat</td>
+<td>Ketuk ikon hapus, konfirmasi</td>
+<td>Item hilang, snackbar muncul</td>
+<td><strong>Berhasil</strong></td>
+<td><code>21</code></td>
+</tr>
+<tr>
+<td>13</td>
+<td>Salin hasil</td>
+<td>Ketuk ikon salin</td>
+<td>Snackbar “disalin”</td>
+<td><strong>Berhasil</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Bagikan</td>
+<td>Ketuk ikon bagikan</td>
+<td>Dialog berbagi sistem</td>
+<td><strong>Belum diuji di perangkat fisik</strong>; kode memakai <code>share_plus</code> dan menangani kegagalan</td>
+<td>—</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Navigasi tab</td>
+<td>Pindah tab lalu kembali</td>
+<td>State halaman tetap</td>
+<td><strong>Berhasil</strong>; memakai <code>IndexedStack</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Analisis statis</td>
+<td><code>flutter analyze</code></td>
+<td>Tidak ada error</td>
+<td><strong>Berhasil</strong>; “No issues found!”</td>
+<td>—</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Unit test</td>
+<td><code>flutter test</code></td>
+<td>Semua tes lulus</td>
+<td><strong>Berhasil</strong>; 4 tes lulus</td>
+<td>—</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Build web</td>
+<td><code>flutter build web</code></td>
+<td>Build selesai</td>
+<td><strong>Berhasil</strong></td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h3 id="73-catatan-pengujian">7.3 Catatan pengujian</h3>
+<ul>
+<li><strong>API key salah</strong> diuji dengan mengganti header <code>x-goog-api-key</code> menjadi nilai
+tidak valid. Server mengembalikan HTTP 400 dan aplikasi menampilkan pesan yang
+dapat dipahami pengguna.</li>
+<li><strong>429</strong> diuji dengan simulasi respons. Aplikasi menunggu 2, 4, dan 8 detik
+sebelum menampilkan pesan akhir. Total waktu tunggu sekitar 14 detik.</li>
+<li><strong>503</strong> memakai jalur retry yang sama dengan 429, sehingga tidak diuji
+terpisah.</li>
+<li><strong>Timeout</strong> sulit dipicu secara alami pada jaringan normal. Jalur kode
+<code>on TimeoutException</code> memastikan pesan khusus ditampilkan bila batas 60 detik
+terlampaui, tetapi skenario ini belum diuji langsung.</li>
+<li><strong>Bagikan</strong> pada web bergantung pada dukungan <code>navigator.share</code> browser.
+Pengujian tombol bagikan di perangkat Android belum dilakukan; kode
+<code>share_plus</code> sudah menangani kegagalan dengan snackbar.</li>
+<li>Tangkapan layar “Riwayat kosong” diambil sebelum pengujian. Data pada
+tangkapan layar lainnya adalah data uji, bukan data pribadi.</li>
+</ul>
+<div style="page-break-after: always;"></div><h2 id="8-keamanan-api-key">8. Keamanan API Key</h2>
+<h3 id="81-cara-key-disimpan-saat-ini">8.1 Cara key disimpan saat ini</h3>
+<p>Pada versi praktikum, API key diisi langsung di <code>lib/config.dart</code> sebagai
+<code>defaultValue</code>. Pola ini dipilih agar sesuai dengan modul dan memudahkan dosen
+atau penguji menjalankan aplikasi tanpa argumen tambahan. Key juga dapat
+diberikan saat build melalui:</p>
+<pre><code>flutter run --dart-define=GEMINI_API_KEY=KEY-ANDA
+</code></pre>
+<p>Saat dikirim, key ditempatkan pada header <code>x-goog-api-key</code>, bukan pada query
+string URL.</p>
+<h3 id="82-risiko-menaruh-key-di-aplikasi-mobile">8.2 Risiko menaruh key di aplikasi mobile</h3>
+<ol>
+<li><strong>APK dapat dibongkar.</strong> String di dalam APK, termasuk <code>defaultValue</code>, dapat
+diekstrak dengan alat seperti <code>apktool</code>, <code>jadx</code>, atau <code>strings</code>. Obfuscation
+hanya mempersulit, tidak menghilangkan risiko.</li>
+<li><strong>Build web dapat diunduh.</strong> Berkas <code>main.dart.js</code> dapat dibaca siapa pun
+yang membuka aplikasi web.</li>
+<li><strong>Penyalahgunaan kuota.</strong> Key yang bocor dapat dipakai pihak lain, menghabiskan
+kuota free tier atau menimbulkan biaya bila billing aktif.</li>
+<li><strong>Kebocoran melalui repositori.</strong> Key yang ikut di-commit akan tersimpan di
+riwayat Git meskipun nanti dihapus.</li>
+<li><strong>Pembatasan key yang lemah.</strong> Key tanpa pembatasan dapat dipakai dari domain
+atau aplikasi lain.</li>
+</ol>
+<h3 id="83-langkah-mitigasi-yang-dilakukan">8.3 Langkah mitigasi yang dilakukan</h3>
+<ul>
+<li>Key asli <strong>tidak ditampilkan</strong> pada laporan ini; hanya bentuk tersamarkan.</li>
+<li>Key dikirim melalui header, bukan URL.</li>
+<li>Aplikasi memakai free tier tanpa billing selama praktikum.</li>
+<li>Key dapat diganti tanpa mengubah logika aplikasi.</li>
+<li>Jika key bocor, key dihapus dan dibuat baru di Google AI Studio.</li>
+<li>Repositori yang dibagikan sebaiknya tidak menyertakan key asli.</li>
+</ul>
+<h3 id="84-yang-dilakukan-di-produksi">8.4 Yang dilakukan di produksi</h3>
+<p>Untuk aplikasi produksi, key <strong>tidak boleh</strong> berada di aplikasi klien. Arsitektur
+yang disarankan:</p>
+<pre><code>Aplikasi Flutter  →  Backend/BFF (API key di server)  →  Gemini API
+</code></pre>
+<p>Langkahnya:</p>
+<ol>
+<li>Simpan key di server (environment variable atau secret manager).</li>
+<li>Aplikasi memanggil backend dengan token pengguna, bukan key Gemini.</li>
+<li>Backend melakukan autentikasi, rate limiting, validasi input, dan pencatatan
+penggunaan.</li>
+<li>Batasi key Gemini hanya untuk Generative Language API dan, bila didukung,
+batasi berdasarkan IP server.</li>
+<li>Gunakan kuota per pengguna dan monitoring biaya.</li>
+<li>Terapkan kebijakan privasi: jangan kirim data pribadi ke model.</li>
+</ol>
+<div style="page-break-after: always;"></div><h2 id="9-kesimpulan-dan-kendala">9. Kesimpulan dan Kendala</h2>
+<h3 id="91-hasil-yang-dicapai">9.1 Hasil yang dicapai</h3>
+<ol>
+<li>Aplikasi <strong>Pilahin</strong> berhasil dibangun dengan Flutter dan Gemini REST API
+tanpa SDK tambahan.</li>
+<li>Fitur <strong>Cek Sampah</strong> menghasilkan panduan empat bagian yang terstruktur,
+dapat disalin, dibagikan, dan tersimpan otomatis.</li>
+<li>Fitur <strong>Konsultasi</strong> mendukung percakapan multi-giliran dengan indikator
+mengetik, pengosongan percakapan, dan pemulihan input saat gagal.</li>
+<li>Fitur <strong>Riwayat</strong> menyimpan maksimal 50 hasil secara lokal, mendukung detail,
+salin, bagikan, dan hapus.</li>
+<li>Penanganan error mencakup 400, 403, 404, 429, 500, 503, timeout 60 detik, dan
+kegagalan koneksi, dengan pesan berbahasa Indonesia.</li>
+<li>Retry otomatis 2/4/8 detik untuk 429 dan 503 berjalan sesuai rancangan.</li>
+<li><code>flutter analyze</code> tidak menemukan masalah, 4 unit test lulus, dan build web
+berhasil.</li>
+<li>Tampilan menggunakan Material 3 hijau yang konsisten dan responsif.</li>
+</ol>
+<h3 id="92-kendala-dan-solusi">9.2 Kendala dan solusi</h3>
+<table>
+<thead>
+<tr>
+<th>Kendala</th>
+<th>Solusi</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>flutter_markdown</code> sudah tidak dilanjutkan</td>
+<td>Menggunakan <code>flutter_markdown_plus</code> yang kompatibel.</td>
+</tr>
+<tr>
+<td>REST tidak menyimpan sesi percakapan</td>
+<td>Seluruh riwayat pesan dikirim ulang setiap giliran.</td>
+</tr>
+<tr>
+<td>Model tertentu tidak tersedia di akun pengguna</td>
+<td>Nama model dipusatkan di <code>lib/config.dart</code> agar mudah diganti.</td>
+</tr>
+<tr>
+<td>Kuota free tier terbatas</td>
+<td>Retry hanya untuk 429/503, pesan jelas, dan hasil disimpan agar tidak perlu request ulang.</td>
+</tr>
+<tr>
+<td>Key tidak aman di aplikasi klien</td>
+<td>Untuk praktikum memakai free tier dan key terbatas; untuk produksi memakai backend proxy.</td>
+</tr>
+<tr>
+<td>Web tidak mendukung semua fitur berbagi</td>
+<td><code>share_plus</code> menangani fallback dan error ditampilkan bila tidak tersedia.</td>
+</tr>
+<tr>
+<td>Data riwayat bisa rusak</td>
+<td>Setiap entri di-decode secara defensif; entri rusak dilewati.</td>
+</tr>
+</tbody></table>
+<h3 id="93-rencana-pengembangan">9.3 Rencana pengembangan</h3>
+<ol>
+<li><strong>Input gambar</strong> — pengguna memotret tumpukan sampah, Gemini Vision
+mengidentifikasi jenis kemasan.</li>
+<li><strong>Peta bank sampah</strong> — menampilkan lokasi bank sampah/pengepul terdekat
+beserta jam operasional.</li>
+<li><strong>Mode offline</strong> — menyimpan pertanyaan yang gagal dan mengirim ulang saat
+koneksi pulih.</li>
+<li><strong>Backend proxy</strong> — memindahkan API key ke server, menambah autentikasi dan
+kuota per pengguna.</li>
+<li><strong>Sinkronisasi awan</strong> — riwayat dapat diakses lintas perangkat.</li>
+<li><strong>Gamifikasi</strong> — poin dan lencana untuk kebiasaan memilah.</li>
+<li><strong>Ekspor laporan</strong> — mengunduh riwayat sebagai PDF/CSV.</li>
+</ol>
+<div style="page-break-after: always;"></div><h2 id="10-lampiran">10. Lampiran</h2>
+<h3 id="101-struktur-folder-proyek">10.1 Struktur folder proyek</h3>
+<pre><code>jejak_bungkus/
+├── android/                     konfigurasi Android (label Pilahin, izin INTERNET)
+├── ios/                         konfigurasi iOS
+├── web/                         index.html, manifest PWA, ikon
+├── lib/
+│   ├── main.dart                tema Material 3 hijau + HomePage
+│   ├── config.dart              API key, model, alamat dasar, timeout
+│   ├── models/
+│   │   ├── pesan.dart           satu giliran percakapan
+│   │   └── riwayat_audit.dart   entitas riwayat hasil cek sampah
+│   ├── services/
+│   │   ├── gemini_service.dart  REST, retry, timeout, terjemah error
+│   │   └── riwayat_service.dart penyimpanan lokal + notifier
+│   ├── pages/
+│   │   ├── home_page.dart       IndexedStack + NavigationBar 4 tab
+│   │   ├── audit_page.dart      fitur Cek Sampah (prompt tunggal)
+│   │   ├── chat_page.dart       fitur Konsultasi multi-giliran
+│   │   ├── riwayat_page.dart    daftar dan detail riwayat
+│   │   └── peta_page.dart       peta OpenStreetMap
+│   └── widgets/
+│       └── markdown_view.dart   gaya Markdown yang seragam
+├── test/
+│   └── models_test.dart         4 unit test model
+├── laporan/
+│   ├── laporan_pilahin.md       laporan ini
+│   ├── laporan_pilahin.html     versi cetak
+│   ├── laporan_pilahin.pdf      versi PDF
+│   └── img/                     tangkapan layar
+├── pubspec.yaml
+└── README.md
+</code></pre>
+<h3 id="102-cara-menjalankan">10.2 Cara menjalankan</h3>
+<ol>
+<li><p>Isi <code>lib/config.dart</code>:</p>
+<pre><code class="language-dart">defaultValue: &#39;API_KEY_ANDA&#39;,
+static const String model = &#39;gemini-3.5-flash-lite&#39;;
+</code></pre>
+</li>
+<li><p>Jalankan:</p>
+<pre><code>flutter pub get
+flutter run
+</code></pre>
+</li>
+<li><p>Untuk build web:</p>
+<pre><code>flutter build web
+</code></pre>
+</li>
+<li><p>Untuk build APK:</p>
+<pre><code>flutter build apk
+</code></pre>
+</li>
+</ol>
+<h3 id="103-tautan-repositori">10.3 Tautan repositori</h3>
+<p><code>[Tambahkan tautan repositori GitHub/GitLab Anda di sini]</code></p>
+<h3 id="104-daftar-referensi">10.4 Daftar referensi</h3>
+<ol>
+<li>Flutter. <em>Flutter Documentation</em>. <a href="https://docs.flutter.dev/">https://docs.flutter.dev/</a></li>
+<li>Google. <em>Gemini API — Generate Content</em>. <a href="https://ai.google.dev/gemini-api/docs">https://ai.google.dev/gemini-api/docs</a></li>
+<li>Google. <em>Gemini API — Models</em>. <a href="https://ai.google.dev/gemini-api/docs/models">https://ai.google.dev/gemini-api/docs/models</a></li>
+<li>Dart Team. <em>http package</em>. <a href="https://pub.dev/packages/http">https://pub.dev/packages/http</a></li>
+<li>Flutter Community. <em>shared_preferences</em>. <a href="https://pub.dev/packages/shared_preferences">https://pub.dev/packages/shared_preferences</a></li>
+<li>Flutter Community. <em>share_plus</em>. <a href="https://pub.dev/packages/share_plus">https://pub.dev/packages/share_plus</a></li>
+<li><em>flutter_markdown_plus</em>. <a href="https://pub.dev/packages/flutter_markdown_plus">https://pub.dev/packages/flutter_markdown_plus</a></li>
+<li><em>flutter_map</em>. <a href="https://pub.dev/packages/flutter_map">https://pub.dev/packages/flutter_map</a></li>
+<li>OpenStreetMap. <em>OpenStreetMap Contributors</em>. <a href="https://www.openstreetmap.org/">https://www.openstreetmap.org/</a></li>
+<li>Modul Praktikum Pemrograman Mobile II — Gemini API Flutter.</li>
+<li>Universitas Teknokrat Indonesia. <em>Panduan Tugas Praktikum Pemrograman
+Mobile II — Aplikasi Peduli Lingkungan dengan Gemini API</em>.</li>
+</ol>
+<hr>
+<p><strong>Pernyataan:</strong> Laporan ini disusun berdasarkan kode dan pengujian aplikasi
+Pilahin yang dibuat sendiri. API key telah disamarkan. Tangkapan layar diambil
+dari aplikasi yang dijalankan, bukan mockup.</p>
+
+</section>
+</body>
+</html>

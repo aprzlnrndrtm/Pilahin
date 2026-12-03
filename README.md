@@ -91,21 +91,6 @@ flutter build apk --dart-define=GEMINI_API_KEY=KEY-ANDA
 Izin `android.permission.INTERNET` sudah ditambahkan pada
 `android/app/src/main/AndroidManifest.xml`.
 
-## Keamanan API key
-
-- Key dikirim melalui header `x-goog-api-key`, bukan parameter URL.
-- Jangan menuliskan key asli di kode sumber atau mengunggahnya ke repositori.
-- Gunakan free tier tanpa mengaktifkan billing selama praktikum.
-- Bila key bocor, hapus lalu buat key baru di Google AI Studio.
-- Untuk aplikasi produksi, panggil Gemini lewat server perantara agar key tidak
-  berada di aplikasi mobile.
-
-## Pengujian error
-
-- **API key salah** → pesan `API key tidak valid atau belum diisi (kode 400)`.
-- **Nama model salah** → pesan `Model tidak ditemukan (404)`.
-- **Tanpa internet** → pesan `Tidak dapat terhubung ke server`.
-- **429 / 503** → dicoba ulang otomatis 3 kali (jeda 2, 4, 8 detik).
 
 ## Perintah bantu
 
